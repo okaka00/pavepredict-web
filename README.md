@@ -32,14 +32,14 @@ This repository focuses on the web component and its integration with the Raspbe
 
 ```mermaid
 flowchart TD
-    Camera[ESP32-CAM] -->|MJPEG video stream over Wi-Fi| Pi[Raspberry Pi: YOLOv8n + OpenCV]
-    Sensor[ADXL345 accelerometer] -->|Motion readings| Pi
-    Phone[Smartphone: browser geolocation] -->|HTTPS POST: GPS data| Locations[(Supabase: phone_locations)]
-    Locations -->|Recent location for session| Pi
-    Pi -->|Detection image| Storage[Supabase Storage]
-    Pi -->|Detection metadata and image reference| Events[(Supabase: pothole_events)]
-    Events -->|Read event records| Web[Web dashboard]
-    Storage -->|Retrieve images| Web
+    Camera["ESP32-CAM"] -->|"MJPEG stream over Wi-Fi"| Pi["Raspberry Pi - YOLOv8n and OpenCV"]
+    Sensor["ADXL345 Accelerometer"] -->|"Motion readings"| Pi
+    Phone["Smartphone Geolocation"] -->|"HTTPS POST - GPS data"| Locations[("Supabase - phone_locations")]
+    Locations -->|"Retrieve recent location"| Pi
+    Pi -->|"Upload detection image"| Storage["Supabase Storage"]
+    Pi -->|"Upload detection metadata"| Events[("Supabase - pothole_events")]
+    Events -->|"Retrieve event records"| Web["PavePredict Web Dashboard"]
+    Storage -->|"Retrieve images"| Web
 ```
 
 The web dashboard and Raspberry Pi communicate indirectly through Supabase rather than requiring the dashboard to connect to the device's local IP address. The ESP32-CAM and Raspberry Pi communicate over a local network, such as a smartphone hotspot. The cloud-facing components require internet connectivity.
